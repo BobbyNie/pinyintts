@@ -24,6 +24,7 @@ import json
 import os
 import sys
 import time
+from xml.sax.saxutils import escape
 
 
 def load_speechsdk():
@@ -53,11 +54,20 @@ def get_file_pinyin(pinyin):
     return pinyin.replace("ü", "v")
 
 
-def build_ssml(char, voice_name, rate):
+def get_sapi_phoneme(pinyin, tone):
+    """Build Azure zh-CN SAPI phoneme string from pinyin and tone."""
+    return f"{get_file_pinyin(pinyin)} {tone}"
+
+
+def build_ssml(char, voice_name, rate, pinyin, tone):
     """构造 SSML 请求内容。"""
+    phoneme = escape(get_sapi_phoneme(pinyin, tone), {'"': "&quot;"})
+    fallback_char = escape(char)
+    escaped_voice_name = escape(voice_name, {'"': "&quot;"})
+    escaped_rate = escape(rate, {'"': "&quot;"})
     return f'''<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN">
-  <voice name="{voice_name}">
-    <prosody rate="{rate}">{char}</prosody>
+  <voice name="{escaped_voice_name}">
+    <prosody rate="{escaped_rate}"><phoneme alphabet="sapi" ph="{phoneme}">{fallback_char}</phoneme></prosody>
   </voice>
 </speak>'''
 
@@ -109,6 +119,8 @@ def main():
                        help="生成全部发音文件")
     parser.add_argument("--data", default="pinyin-meta.md",
                         help="拼音数据文件路径（默认: pinyin-meta.md）")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="覆盖已存在的音频文件")
     args = parser.parse_args()
 
     # 读取配置
@@ -160,14 +172,22 @@ def main():
         output_path = os.path.join(output_dir, task["filename"])
 
         # 跳过已存在的文件
-        if os.path.exists(output_path) and os.path.getsize(output_path) > 0:
+        if (not args.overwrite
+                and os.path.exists(output_path)
+                and os.path.getsize(output_path) > 0):
             skip_count += 1
             if args.sample:
                 print(f"  [{i}/{len(tasks)}] 跳过(已存在): {task['filename']}")
             continue
 
         # 构造 SSML
-        ssml = build_ssml(task["char"], voice_name, speech_rate)
+        ssml = build_ssml(
+            task["char"],
+            voice_name,
+            speech_rate,
+            task["pinyin"],
+            task["tone"],
+        )
 
         # 配置输出到文件
         audio_config = speechsdk.audio.AudioOutputConfig(filename=output_path)

@@ -10,6 +10,20 @@ import generate_pinyin_meta
 
 
 class GenerateTtsTaskTests(unittest.TestCase):
+    def test_ssml_uses_sapi_phoneme_with_explicit_tone(self):
+        generate_tts = importlib.import_module("generate_tts")
+
+        ssml = generate_tts.build_ssml("啊", "zh-CN-XiaoxiaoNeural", "-20%", "a", 3)
+
+        self.assertIn('<phoneme alphabet="sapi" ph="a 3">啊</phoneme>', ssml)
+
+    def test_ssml_uses_v_for_u_umlaut_phonemes(self):
+        generate_tts = importlib.import_module("generate_tts")
+
+        ssml = generate_tts.build_ssml("绿", "zh-CN-XiaoxiaoNeural", "-20%", "lv", 4)
+
+        self.assertIn('<phoneme alphabet="sapi" ph="lv 4">绿</phoneme>', ssml)
+
     def test_module_imports_without_azure_sdk_installed(self):
         sys.modules.pop("generate_tts", None)
         real_import = __import__
@@ -91,6 +105,43 @@ class GenerateTtsTaskTests(unittest.TestCase):
         self.assertEqual(speech_config_instances[0].subscription, "test-key")
         self.assertEqual(speech_config_instances[0].region, "eastasia")
         self.assertEqual(speech_config_instances[0].output_format, "mp3-format")
+        self.assertEqual(synthesize.call_count, 10)
+
+    def test_overwrite_regenerates_existing_sample_files(self):
+        generate_tts = importlib.import_module("generate_tts")
+        fake_sdk = SimpleNamespace(
+            SpeechConfig=mock.Mock(),
+            SpeechSynthesisOutputFormat=SimpleNamespace(
+                Audio16Khz32KBitRateMonoMp3="mp3-format"
+            ),
+            audio=SimpleNamespace(AudioOutputConfig=mock.Mock()),
+            SpeechSynthesizer=mock.Mock(return_value=object()),
+        )
+
+        with mock.patch.dict(
+            os.environ,
+            {
+                "AZURE_SPEECH_KEY": "test-key",
+                "AZURE_SPEECH_REGION": "eastasia",
+                "OUTPUT_DIR": "mp3",
+            },
+        ), mock.patch.object(
+            sys, "argv", ["generate_tts.py", "--sample", "--overwrite"]
+        ), mock.patch.object(
+            generate_tts, "load_speechsdk", return_value=fake_sdk
+        ), mock.patch.object(
+            generate_tts.os, "makedirs"
+        ), mock.patch.object(
+            generate_tts.os.path, "exists", return_value=True
+        ), mock.patch.object(
+            generate_tts.os.path, "getsize", return_value=100
+        ), mock.patch.object(
+            generate_tts, "synthesize_to_file", return_value=(True, None)
+        ) as synthesize, mock.patch(
+            "sys.stdout", new_callable=io.StringIO
+        ):
+            generate_tts.main()
+
         self.assertEqual(synthesize.call_count, 10)
 
 

@@ -50,6 +50,13 @@ python generate_tts.py --sample
 python generate_tts.py --all
 ```
 
+如果已经生成过音频并需要重跑，请加 `--overwrite` 覆盖旧文件：
+
+```bash
+python generate_tts.py --sample --overwrite
+python generate_tts.py --all --overwrite
+```
+
 ### 可选配置
 
 ```bash
@@ -57,6 +64,8 @@ export VOICE_NAME='zh-CN-XiaoxiaoNeural'  # 语音（默认女声）
 export OUTPUT_DIR='mp3'                    # 输出目录
 export SPEECH_RATE='-20%'                  # 语速（负值=慢速，适合教学）
 ```
+
+脚本会用 Azure SSML 的 `phoneme alphabet="sapi"` 显式指定普通话拼音和声调，例如 `a 1`、`a 2`、`lv 4`，避免同一个汉字按默认读音合成成同一个调。
 
 ## 输出文件命名
 
