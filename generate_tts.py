@@ -27,6 +27,12 @@ import time
 from xml.sax.saxutils import escape
 
 
+TONE_SAMPLE_IDS = [
+    ("ba", 1), ("ba", 2), ("ba", 3), ("ba", 4), ("ba", 5),
+    ("ma", 1), ("ma", 2), ("ma", 3), ("ma", 4), ("ma", 5),
+]
+
+
 def load_speechsdk():
     """Load Azure Speech SDK only when synthesis is about to run."""
     try:
@@ -110,6 +116,15 @@ def get_tasks(data):
     return tasks
 
 
+def get_sample_tasks(tasks):
+    """Return a small tone-check sample with clear Mandarin five-tone syllables."""
+    by_id = {
+        (task["pinyin"], task["tone"]): task
+        for task in tasks
+    }
+    return [by_id[item_id] for item_id in TONE_SAMPLE_IDS]
+
+
 def main():
     parser = argparse.ArgumentParser(description="拼音 TTS 生成器")
     group = parser.add_mutually_exclusive_group(required=True)
@@ -148,8 +163,8 @@ def main():
 
     # 确定生成范围
     if args.sample:
-        tasks = tasks[:10]
-        print(f"\n=== 样例模式: 仅生成前 {len(tasks)} 个 ===\n")
+        tasks = get_sample_tasks(tasks)
+        print(f"\n=== 样例模式: 生成五声校验样例 {len(tasks)} 个 ===\n")
     else:
         print(f"\n=== 全量模式: 生成全部 {len(tasks)} 个 ===\n")
 

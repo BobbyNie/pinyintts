@@ -56,6 +56,21 @@ class GenerateTtsTaskTests(unittest.TestCase):
             tasks,
         )
 
+    def test_sample_mode_uses_clear_five_tone_syllables(self):
+        generate_tts = importlib.import_module("generate_tts")
+        data = generate_pinyin_meta.generate_full_json()
+        tasks = generate_tts.get_tasks(data)
+
+        sample_tasks = generate_tts.get_sample_tasks(tasks)
+
+        self.assertEqual(
+            [(task["pinyin"], task["tone"]) for task in sample_tasks],
+            [
+                ("ba", 1), ("ba", 2), ("ba", 3), ("ba", 4), ("ba", 5),
+                ("ma", 1), ("ma", 2), ("ma", 3), ("ma", 4), ("ma", 5),
+            ],
+        )
+
     def test_sample_mode_starts_synthesis_when_azure_env_is_set(self):
         generate_tts = importlib.import_module("generate_tts")
         speech_config_instances = []

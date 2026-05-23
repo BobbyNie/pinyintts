@@ -44,6 +44,8 @@ export AZURE_SPEECH_REGION='eastasia'  # 或 eastus, westus2 等
 python generate_tts.py --sample
 ```
 
+样例模式会生成 `ba1`-`ba5`、`ma1`-`ma5` 这类五声更清晰的校验音频；单独的 `a/o` 属于语气词/单韵母，Azure 神经语音可能会按自然语气处理，不适合作为第一轮声调验收样本。
+
 ### 4. 确认无误后生成全部
 
 ```bash
