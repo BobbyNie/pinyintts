@@ -8,7 +8,7 @@
   "meta": {
     "description": "标准普通话拼音发音穷举表",
     "version": "1.0",
-    "total_syllables": 403,
+    "total_syllables": 409,
     "tone_legend": {
       "1": "阴平（第一声）ˉ",
       "2": "阳平（第二声）ˊ",
@@ -4696,6 +4696,49 @@
       }
     },
     {
+      "pinyin": "den",
+      "initial": "d",
+      "final": "en",
+      "tones": [
+        {
+          "tone": 1,
+          "pinyin_tone": "dēn",
+          "char": null
+        },
+        {
+          "tone": 2,
+          "pinyin_tone": "dén",
+          "char": null
+        },
+        {
+          "tone": 3,
+          "pinyin_tone": "děn",
+          "char": null
+        },
+        {
+          "tone": 4,
+          "pinyin_tone": "dèn",
+          "char": "扽"
+        },
+        {
+          "tone": 5,
+          "pinyin_tone": "den",
+          "char": null
+        }
+      ],
+      "decomposition": {
+        "parts": [
+          "d",
+          "en"
+        ],
+        "auxiliary_chars": [
+          "德",
+          "恩"
+        ],
+        "blend_method": "德恩 → den"
+      }
+    },
+    {
       "pinyin": "dao",
       "initial": "d",
       "final": "ao",
@@ -4994,6 +5037,51 @@
           "衣"
         ],
         "blend_method": "德衣 → di"
+      }
+    },
+    {
+      "pinyin": "dia",
+      "initial": "d",
+      "final": "ia",
+      "tones": [
+        {
+          "tone": 1,
+          "pinyin_tone": "diā",
+          "char": null
+        },
+        {
+          "tone": 2,
+          "pinyin_tone": "diá",
+          "char": null
+        },
+        {
+          "tone": 3,
+          "pinyin_tone": "diǎ",
+          "char": "嗲"
+        },
+        {
+          "tone": 4,
+          "pinyin_tone": "dià",
+          "char": null
+        },
+        {
+          "tone": 5,
+          "pinyin_tone": "dia",
+          "char": null
+        }
+      ],
+      "decomposition": {
+        "parts": [
+          "d",
+          "i",
+          "a"
+        ],
+        "auxiliary_chars": [
+          "德",
+          "衣",
+          "啊"
+        ],
+        "blend_method": "德衣啊 → dia"
       }
     },
     {
@@ -6507,7 +6595,7 @@
         {
           "tone": 4,
           "pinyin_tone": "nòu",
-          "char": null
+          "char": "耨"
         },
         {
           "tone": 5,
@@ -7241,7 +7329,7 @@
         },
         {
           "tone": 2,
-          "pinyin_tone": "nǖ",
+          "pinyin_tone": "nǘ",
           "char": null
         },
         {
@@ -7399,6 +7487,49 @@
           "鹅"
         ],
         "blend_method": "勒鹅 → le"
+      }
+    },
+    {
+      "pinyin": "lo",
+      "initial": "l",
+      "final": "o",
+      "tones": [
+        {
+          "tone": 1,
+          "pinyin_tone": "lō",
+          "char": null
+        },
+        {
+          "tone": 2,
+          "pinyin_tone": "ló",
+          "char": null
+        },
+        {
+          "tone": 3,
+          "pinyin_tone": "lǒ",
+          "char": null
+        },
+        {
+          "tone": 4,
+          "pinyin_tone": "lò",
+          "char": null
+        },
+        {
+          "tone": 5,
+          "pinyin_tone": "lo",
+          "char": "咯"
+        }
+      ],
+      "decomposition": {
+        "parts": [
+          "l",
+          "o"
+        ],
+        "auxiliary_chars": [
+          "勒",
+          "喔"
+        ],
+        "blend_method": "勒喔 → lo"
       }
     },
     {
@@ -8332,7 +8463,7 @@
         },
         {
           "tone": 2,
-          "pinyin_tone": "lǖ",
+          "pinyin_tone": "lǘ",
           "char": null
         },
         {
@@ -9362,6 +9493,49 @@
           "哀"
         ],
         "blend_method": "科哀 → kai"
+      }
+    },
+    {
+      "pinyin": "kei",
+      "initial": "k",
+      "final": "ei",
+      "tones": [
+        {
+          "tone": 1,
+          "pinyin_tone": "kēi",
+          "char": null
+        },
+        {
+          "tone": 2,
+          "pinyin_tone": "kéi",
+          "char": null
+        },
+        {
+          "tone": 3,
+          "pinyin_tone": "kěi",
+          "char": null
+        },
+        {
+          "tone": 4,
+          "pinyin_tone": "kèi",
+          "char": null
+        },
+        {
+          "tone": 5,
+          "pinyin_tone": "kei",
+          "char": null
+        }
+      ],
+      "decomposition": {
+        "parts": [
+          "k",
+          "ei"
+        ],
+        "auxiliary_chars": [
+          "科",
+          "诶"
+        ],
+        "blend_method": "科诶 → kei"
       }
     },
     {
@@ -14027,7 +14201,7 @@
         {
           "tone": 1,
           "pinyin_tone": "chuā",
-          "char": null
+          "char": "欻"
         },
         {
           "tone": 2,
@@ -14459,6 +14633,49 @@
           "鹅"
         ],
         "blend_method": "诗鹅 → she"
+      }
+    },
+    {
+      "pinyin": "shei",
+      "initial": "sh",
+      "final": "ei",
+      "tones": [
+        {
+          "tone": 1,
+          "pinyin_tone": "shēi",
+          "char": null
+        },
+        {
+          "tone": 2,
+          "pinyin_tone": "shéi",
+          "char": "谁"
+        },
+        {
+          "tone": 3,
+          "pinyin_tone": "shěi",
+          "char": null
+        },
+        {
+          "tone": 4,
+          "pinyin_tone": "shèi",
+          "char": null
+        },
+        {
+          "tone": 5,
+          "pinyin_tone": "shei",
+          "char": null
+        }
+      ],
+      "decomposition": {
+        "parts": [
+          "sh",
+          "ei"
+        ],
+        "auxiliary_chars": [
+          "诗",
+          "诶"
+        ],
+        "blend_method": "诗诶 → shei"
       }
     },
     {
@@ -15546,6 +15763,51 @@
           "乌"
         ],
         "blend_method": "日乌 → ru"
+      }
+    },
+    {
+      "pinyin": "rua",
+      "initial": "r",
+      "final": "ua",
+      "tones": [
+        {
+          "tone": 1,
+          "pinyin_tone": "ruā",
+          "char": null
+        },
+        {
+          "tone": 2,
+          "pinyin_tone": "ruá",
+          "char": null
+        },
+        {
+          "tone": 3,
+          "pinyin_tone": "ruǎ",
+          "char": null
+        },
+        {
+          "tone": 4,
+          "pinyin_tone": "ruà",
+          "char": null
+        },
+        {
+          "tone": 5,
+          "pinyin_tone": "rua",
+          "char": null
+        }
+      ],
+      "decomposition": {
+        "parts": [
+          "r",
+          "u",
+          "a"
+        ],
+        "auxiliary_chars": [
+          "日",
+          "乌",
+          "啊"
+        ],
+        "blend_method": "日乌啊 → rua"
       }
     },
     {
@@ -16777,7 +17039,7 @@
         {
           "tone": 2,
           "pinyin_tone": "cén",
-          "char": null
+          "char": "岑"
         },
         {
           "tone": 3,
@@ -17854,4 +18116,3 @@
   ]
 }
 ```
-

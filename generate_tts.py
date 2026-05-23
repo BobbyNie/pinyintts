@@ -25,12 +25,16 @@ import os
 import sys
 import time
 
-try:
-    import azure.cognitiveservices.speech as speechsdk
-except ImportError:
-    print("错误: 请先安装 Azure Speech SDK")
-    print("  pip install azure-cognitiveservices-speech")
-    sys.exit(1)
+
+def load_speechsdk():
+    """Load Azure Speech SDK only when synthesis is about to run."""
+    try:
+        import azure.cognitiveservices.speech as speechsdk
+    except ImportError:
+        print("错误: 请先安装 Azure Speech SDK")
+        print("  pip install azure-cognitiveservices-speech")
+        sys.exit(1)
+    return speechsdk
 
 
 def load_pinyin_data(filepath="pinyin-meta.md"):
@@ -58,7 +62,7 @@ def build_ssml(char, voice_name, rate):
 </speak>'''
 
 
-def synthesize_to_file(synthesizer, ssml, output_path):
+def synthesize_to_file(synthesizer, ssml, output_path, speechsdk):
     """合成语音并保存到文件。返回 (success, error_msg)。"""
     result = synthesizer.speak_ssml_async(ssml).get()
 
@@ -138,6 +142,7 @@ def main():
         print(f"\n=== 全量模式: 生成全部 {len(tasks)} 个 ===\n")
 
     # 配置 Azure Speech
+    speechsdk = load_speechsdk()
     speech_config = speechsdk.SpeechConfig(
         subscription=speech_key,
         region=speech_region
@@ -172,7 +177,9 @@ def main():
         )
 
         # 合成
-        success, error_msg = synthesize_to_file(synthesizer, ssml, output_path)
+        success, error_msg = synthesize_to_file(
+            synthesizer, ssml, output_path, speechsdk
+        )
 
         if success:
             success_count += 1

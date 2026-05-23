@@ -8,7 +8,7 @@
 
 ### Key Files
 
-- `pinyin-meta.md` — 拼音元数据（JSON in markdown, 403 syllables × 5 tones = 1029 valid entries）
+- `pinyin-meta.md` — 拼音元数据（JSON in markdown, 409 syllables, 2045 tone variants, 1036 representative tone entries）
 - `generate_pinyin_meta.py` — 数据生成器（可重新生成 pinyin-meta.md）
 - `generate_tts.py` — Azure TTS MP3 生成脚本
 - `requirements.txt` — Python 依赖（azure-cognitiveservices-speech）
@@ -27,7 +27,7 @@ python generate_pinyin_meta.py
 
 # Generate TTS (requires Azure credentials)
 python generate_tts.py --sample   # 10 samples first
-python generate_tts.py --all      # then all 1029 files
+python generate_tts.py --all      # then all 1036 files
 ```
 
 ### Notes
