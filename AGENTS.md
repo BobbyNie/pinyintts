@@ -2,26 +2,37 @@
 
 ## Cursor Cloud specific instructions
 
-### Repository State
+### Project Overview
 
-This is an empty Python project scaffold named **pinyintts** (likely intended as a Pinyin Text-to-Speech library). As of the initial commit, it contains only:
+**pinyintts** — 汉语拼音教学 TTS 系统。包含标准普通话所有有效拼音发音的穷举数据和 Azure Speech TTS 生成脚本。
 
-- `README.md` — minimal project name
-- `LICENSE` — Apache License 2.0
-- `.gitignore` — Python-oriented (covers venvs, pytest, packaging, etc.)
+### Key Files
+
+- `pinyin-meta.md` — 拼音元数据（JSON in markdown, 403 syllables × 5 tones = 1029 valid entries）
+- `generate_pinyin_meta.py` — 数据生成器（可重新生成 pinyin-meta.md）
+- `generate_tts.py` — Azure TTS MP3 生成脚本
+- `requirements.txt` — Python 依赖（azure-cognitiveservices-speech）
 
 ### Development Environment
 
-- **Language**: Python (inferred from `.gitignore`)
-- **Python version**: 3.12+ available in the environment
-- **Package manager**: None configured yet (no `requirements.txt`, `pyproject.toml`, `setup.py`, or `uv.lock`)
-- **No source code, tests, lint config, or build system** exists yet
+- **Python**: 3.12+
+- **Dependencies**: `pip install -r requirements.txt`
+- **Required secrets**: `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`
 
-### Running the Project
+### Running
 
-There is currently nothing to build, lint, test, or run. Once source code is added, update this section with relevant commands.
+```bash
+# Regenerate pinyin data (if needed)
+python generate_pinyin_meta.py
 
-### Notes for Future Agents
+# Generate TTS (requires Azure credentials)
+python generate_tts.py --sample   # 10 samples first
+python generate_tts.py --all      # then all 1029 files
+```
 
-- When dependencies are added (e.g., via `pyproject.toml` or `requirements.txt`), update the VM environment script accordingly.
-- The `.gitignore` already covers common Python tooling (pytest, venvs, Ruff, mypy, etc.), so these tools can be adopted without modifying `.gitignore`.
+### Notes
+
+- File naming uses `v` for `ü` (e.g., `lv4.mp3` = lǜ)
+- Tone 5 = neutral/light tone (轻声)
+- The `generate_tts.py` script skips already-existing files (idempotent)
+- Rate limiting: 1s pause every 20 requests to avoid Azure throttling
